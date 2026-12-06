@@ -28,9 +28,9 @@ function stars(seed, count, maxY = 300) {
   return s;
 }
 
-function waves(y, color, opacity) {
+function waves(y, color, opacity, x0 = 30, x1 = 1280) {
   let w = '';
-  for (let x = 30; x < 1280; x += 90) {
+  for (let x = x0; x < x1; x += 90) {
     const yy = y + ((x * 37) % 14) - 7;
     w += `<path d="M ${x} ${yy} q 22 -7 45 0" stroke="${color}" stroke-width="2" fill="none" opacity="${opacity}"/>`;
   }
@@ -252,11 +252,25 @@ function paintCottage(state) {
       <rect x="156" y="276" width="48" height="8" fill="#ffd27a" opacity="0.8"/>
     </g>
     <g>
+      <rect x="420" y="200" width="110" height="90" rx="4" fill="#5a4632"/>
+      <rect x="430" y="210" width="90" height="70" fill="#1b2340"/>
+      <path d="M 462 280 L 468 280 L 472 230 L 478 230 L 484 280 Z" fill="#2e3450"/>
+      <rect x="466" y="216" width="14" height="14" fill="#f2a541" opacity="0.9"/>
+      <path d="M 430 262 L 520 262 L 520 280 L 430 280 Z" fill="#2a355e"/>
+    </g>
+    <g>
+      <rect x="700" y="300" width="180" height="12" rx="3" fill="#5a4632"/>
+      <circle cx="730" cy="282" r="14" fill="#6a4a2a"/>
+      <rect x="766" y="262" width="22" height="38" fill="#4a3a28"/>
+      <circle cx="820" cy="284" r="12" fill="#7a5a34"/>
+      <rect x="846" y="268" width="18" height="32" fill="#5a4632"/>
+    </g>
+    <g>
       <rect x="980" y="170" width="230" height="250" fill="#141a33"/>
       <rect x="990" y="180" width="210" height="230" fill="#1b2340"/>
       <circle cx="1130" cy="215" r="16" fill="#e8e2d2" opacity="0.85"/>
       <rect x="990" y="330" width="210" height="80" fill="#2a355e"/>
-      ${waves(352, '#5a6a9a', 0.6)}${waves(385, '#3a4a7a', 0.7)}
+      ${waves(352, '#5a6a9a', 0.6, 990, 1200)}${waves(385, '#3a4a7a', 0.7, 990, 1200)}
       ${ship(1060, 356, 0.55, state.storm)}
       <path d="M 1095 180 L 1095 410 M 990 290 L 1200 290" stroke="#0d1122" stroke-width="8"/>
       ${beam}
@@ -383,7 +397,7 @@ function paintLamp(state) {
       <path d="M 120 120 L 520 120 L 520 430 L 120 430 Z" fill="#1b2340" opacity="0.6"/>
       <rect x="130" y="130" width="380" height="290" fill="#232c52"/>
       <rect x="130" y="330" width="380" height="90" fill="#2a355e"/>
-      ${waves(352, '#5a6a9a', 0.6)}${waves(388, '#3a4a7a', 0.7)}
+      ${waves(352, '#5a6a9a', 0.6, 130, 510)}${waves(388, '#3a4a7a', 0.7, 130, 510)}
       ${ship(300, 356, 0.6, state.storm)}
       <path d="M 320 130 L 320 420 M 130 275 L 510 275" stroke="#0d1122" stroke-width="10"/>
     </g>
@@ -392,7 +406,7 @@ function paintLamp(state) {
       <rect x="770" y="130" width="380" height="290" fill="#1b2340"/>
       <circle cx="1000" cy="190" r="20" fill="#e8e2d2" opacity="0.85"/>
       <rect x="770" y="330" width="380" height="90" fill="#2a355e"/>
-      ${waves(352, '#5a6a9a', 0.5)}${waves(388, '#3a4a7a', 0.6)}
+      ${waves(352, '#5a6a9a', 0.5, 770, 1150)}${waves(388, '#3a4a7a', 0.6, 770, 1150)}
       <path d="M 960 130 L 960 420 M 770 275 L 1150 275" stroke="#0d1122" stroke-width="10"/>
     </g>
     ${beam}

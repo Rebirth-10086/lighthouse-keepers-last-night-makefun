@@ -3,6 +3,42 @@
 // conversation remembers what the player has already done. `set` applies
 // flags when a line plays; `choices` at the end open another node or run a
 // script. Conditions use the tiny flag language in engine.js (no eval).
+//
+// The hint system (fused from the genre's own postmortems — Machinarium's
+// tiered hint book, the Lacuna team's "hints available for the asking, from
+// an NPC who would know"): Wren answers "What should I do next?" with the
+// next unsolved step of the night, read off the same flags the puzzles use.
+// One line, diegetic, never the whole solution at once.
+
+// The hint ladder: one step, the next unsolved one, in story order. Shared
+// by the dock and lamp-room hint nodes (they differ only in where Back goes).
+const HINT_STEPS = [
+  { lines: [
+    { if: '!flags.hasKey',
+      text: 'First, the cottage key — it hangs on the hook by the cottage door. You cannot do anything until you can get inside.' },
+    { if: '!flags.hasMatches',
+      text: 'Matches are on the cottage mantel. You will need them before anything else — the cellar is pitch black.' },
+    { if: '!flags.lanternLit',
+      text: 'Light your hand lantern with the matches. Then you can go down into the cellar without breaking your neck.' },
+    { if: '!flags.hasSketchbook',
+      text: 'My sketchbook is on the cottage table, if you happen to see it. The lamp comes first — but I would be glad of it back.' },
+    { if: '!flags.sketchbookReturned',
+      text: 'That is my sketchbook you are carrying. Give it back and I will give you my trimming shears — and I will come up to the lamp room to help.' },
+    { if: '!flags.hasOil',
+      text: 'The oil is down in the cellar barrel. Take a can of it — the lamp drinks a lot on a night like this.' },
+    { if: '!flags.hasWrench',
+      text: 'The wrench is in the cellar toolbox. The gear will not turn without it.' },
+    { if: '!flags.lampOiled',
+      text: 'Oil first, Elias. The reservoir is empty — pour the oil in before anything else.' },
+    { if: '!flags.wickTrimmed',
+      text: 'The wick is ragged. Trim it with my shears — one clean cut, flat across — or it will smoke and die.' },
+    { if: '!flags.gearFixed',
+      text: 'The rotation gear is still jammed. The wrench from the cellar will turn it — mind your knuckles.' },
+    { if: '!flags.lampLit',
+      text: 'Only a flame is missing now. Touch your lit lantern to the lamp and watch her wake.' },
+    { text: 'The lamp is lit, Elias. Go and watch her sweep — you have done the night\u2019s work.' },
+  ]},
+];
 
 export const DIALOGUES = {
   wren: {
@@ -34,11 +70,26 @@ export const DIALOGUES = {
     ],
     choices: [
       { text: 'Give her the sketchbook', if: 'flags.hasSketchbook && !flags.sketchbookReturned', script: 'returnSketchbook' },
+      { text: 'What should I do next?', node: 'wrenHint' },
       { text: 'Ask about the lamp', node: 'wrenLamp' },
       { text: 'Ask about the sketchbook', if: '!flags.sketchbookReturned', node: 'wrenSketch' },
       { text: 'Ask about the ship', node: 'wrenShip' },
       { text: 'I should get to work.', node: null },
     ],
+  },
+
+  // The hint ladder, asked at the dock. Back returns to Wren's main talk.
+  wrenHint: {
+    speaker: 'Wren',
+    steps: HINT_STEPS,
+    choices: [{ text: 'Back', node: 'wren' }],
+  },
+
+  // The same ladder, asked up in the lamp room. Back returns there.
+  wrenHintLamp: {
+    speaker: 'Wren',
+    steps: HINT_STEPS,
+    choices: [{ text: 'Back', node: 'wrenLampRoom' }],
   },
 
   wrenLamp: {
@@ -94,6 +145,7 @@ export const DIALOGUES = {
       ]},
     ],
     choices: [
+      { text: 'What should I do next?', node: 'wrenHintLamp' },
       { text: 'Ask about the gear', if: '!flags.gearFixed', node: 'wrenGear' },
       { text: 'Leave her to it.', node: null },
     ],
