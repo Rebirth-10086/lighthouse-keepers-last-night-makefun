@@ -1,0 +1,168 @@
+/* The Lighthouse Keeper's Last Night — dusk palette, warm amber for lit things. */
+:root {
+  --ink: #e8e2d2;
+  --ink-dim: #b9b3a4;
+  --amber: #f2a541;
+  --amber-soft: #ffd27a;
+  --indigo: #141a33;
+  --indigo-deep: #0b0f22;
+  --panel: rgba(10, 13, 30, 0.88);
+  --panel-line: rgba(242, 165, 65, 0.45);
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; background: #05070f; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#stage-wrap {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: var(--indigo-deep);
+  overflow: hidden;
+}
+
+#stage { position: absolute; inset: 0; }
+#scene { width: 100%; height: 100%; display: block; }
+
+/* --- hotspots --- */
+#fg { pointer-events: none; }
+.hotspot { cursor: pointer; fill: rgba(242, 165, 65, 0); stroke: rgba(242, 165, 65, 0); stroke-width: 3; stroke-dasharray: 10 6; transition: fill .15s, stroke .15s; }
+.hotspot:hover { fill: rgba(242, 165, 65, 0.14); stroke: rgba(255, 210, 122, 0.9); }
+.hotspot-label { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--amber-soft); text-anchor: middle; pointer-events: none; opacity: 0; transition: opacity .15s; paint-order: stroke; stroke: #0b0f22; stroke-width: 4; }
+#stage.show-hotspots .hotspot { fill: rgba(242, 165, 65, 0.10); stroke: rgba(255, 210, 122, 0.75); animation: hs-pulse 1.6s ease-in-out infinite; }
+#stage.show-hotspots .hotspot-label { opacity: 1; }
+@keyframes hs-pulse { 0%,100% { stroke-opacity: .55; } 50% { stroke-opacity: 1; } }
+
+/* --- actors --- */
+.actor { pointer-events: none; }
+.actor .bob { animation: bob .45s ease-in-out infinite alternate; }
+.actor.walking .bob { animation-duration: .32s; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.lamp-glow { animation: flicker 2.4s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: .85; } 45% { opacity: 1; } 60% { opacity: .7; } 75% { opacity: .95; } }
+
+/* --- floating cursor label --- */
+#cursor-label {
+  position: absolute; z-index: 30; pointer-events: none;
+  transform: translate(18px, 14px);
+  background: rgba(8, 10, 24, 0.92);
+  border: 1px solid var(--panel-line);
+  border-radius: 6px; padding: 4px 10px;
+  font-size: 14px; font-weight: 600; color: var(--amber-soft);
+  white-space: nowrap;
+}
+#cursor-label.hidden { display: none; }
+#cursor-icon { margin-right: 6px; color: var(--amber); }
+
+/* --- room name toast --- */
+#room-name {
+  position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif); font-size: 26px; letter-spacing: .14em;
+  color: var(--ink); text-shadow: 0 2px 12px #000;
+  transition: opacity 1s; pointer-events: none; z-index: 20;
+}
+#room-name.hidden { display: none; }
+#room-name.fade { opacity: 0; }
+
+/* --- dialogue bar --- */
+#dialogue {
+  position: absolute; left: 3%; right: 3%; bottom: 64px; z-index: 25;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-left: 4px solid var(--amber);
+  border-radius: 8px; padding: 14px 20px 12px; min-height: 92px;
+  cursor: pointer;
+}
+#dialogue.hidden { display: none; }
+#dlg-speaker { font-family: var(--serif); font-size: 17px; color: var(--amber); letter-spacing: .06em; margin-bottom: 4px; }
+#dlg-speaker.narrator { color: var(--ink-dim); font-style: italic; }
+#dlg-text { font-family: var(--serif); font-size: 20px; line-height: 1.45; color: var(--ink); }
+#dlg-hint { position: absolute; right: 14px; bottom: 8px; font-size: 11px; color: var(--ink-dim); letter-spacing: .08em; }
+#dlg-choices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+#dlg-choices button {
+  text-align: left; font-family: var(--serif); font-size: 18px;
+  background: rgba(242, 165, 65, 0.10); color: var(--amber-soft);
+  border: 1px solid rgba(242, 165, 65, 0.4); border-radius: 6px;
+  padding: 8px 12px; cursor: pointer;
+}
+#dlg-choices button:hover { background: rgba(242, 165, 65, 0.25); }
+
+/* --- HUD: inventory + toolbar --- */
+#hud {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52px; z-index: 24;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px;
+  background: linear-gradient(to top, rgba(5, 7, 15, 0.92), rgba(5, 7, 15, 0));
+}
+#inventory { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.inv-slot {
+  width: 44px; height: 44px; border-radius: 8px;
+  background: rgba(20, 26, 51, 0.85); border: 1px solid rgba(184, 178, 164, 0.35);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  position: relative;
+}
+.inv-slot svg { width: 34px; height: 34px; }
+.inv-slot.selected { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(242, 165, 65, 0.55), 0 0 14px rgba(242, 165, 65, 0.35); }
+.inv-slot.empty { opacity: 0.35; cursor: default; }
+.inv-slot .inv-name {
+  display: none; position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+  background: rgba(8, 10, 24, 0.95); border: 1px solid var(--panel-line);
+  padding: 3px 8px; border-radius: 5px; font-size: 12px; white-space: nowrap; color: var(--amber-soft);
+}
+.inv-slot:hover .inv-name { display: block; }
+#toolbar { display: flex; gap: 8px; }
+#toolbar button {
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  background: rgba(20, 26, 51, 0.85); color: var(--ink);
+  border: 1px solid rgba(184, 178, 164, 0.35); border-radius: 8px;
+  padding: 8px 12px; cursor: pointer;
+}
+#toolbar button:hover { border-color: var(--amber); color: var(--amber-soft); }
+#toolbar button.on { border-color: var(--amber); color: var(--amber-soft); background: rgba(242, 165, 65, 0.18); }
+
+/* --- overlays: title, logbook, ending --- */
+.overlay {
+  position: absolute; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 7, 15, 0.72);
+}
+.overlay.hidden { display: none; }
+.card {
+  width: min(640px, 88%);
+  background: linear-gradient(180deg, #171d38, #0d1126);
+  border: 1px solid var(--panel-line); border-radius: 12px;
+  padding: 34px 40px 30px; text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+.card-kicker { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+.card h1 { font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.15; margin-bottom: 16px; }
+.card h2 { font-family: var(--serif); font-size: 28px; margin-bottom: 14px; color: var(--amber-soft); }
+.card-story { font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--ink); margin-bottom: 18px; }
+.card-how { font-size: 13px; color: var(--ink-dim); line-height: 1.7; margin-bottom: 20px; }
+.big-btn {
+  font-family: var(--serif); font-size: 19px; letter-spacing: .04em;
+  background: var(--amber); color: #1a1206; border: none; border-radius: 8px;
+  padding: 12px 30px; cursor: pointer;
+}
+.big-btn:hover { background: var(--amber-soft); }
+.logbook-card { text-align: left; width: min(680px, 90%); max-height: 86%; overflow-y: auto; }
+.logbook-card h2 { text-align: center; }
+#logbook-entries { font-family: var(--serif); font-size: 16px; line-height: 1.6; }
+#logbook-entries .entry { margin-bottom: 14px; padding-left: 12px; border-left: 3px solid var(--amber); }
+#logbook-entries .entry b { color: var(--amber-soft); display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+#logbook-entries .entry.locked { opacity: 0.45; border-left-color: #555; }
+.logbook-card .big-btn { display: block; margin: 8px auto 0; }

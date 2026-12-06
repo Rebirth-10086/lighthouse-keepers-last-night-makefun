@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Lighthouse Keeper's Last Night</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage-wrap">
+    <div id="stage">
+      <svg id="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-label="game scene">
+        <defs>
+          <radialGradient id="vig" cx="50%" cy="46%" r="75%">
+            <stop offset="55%" stop-color="#000000" stop-opacity="0"></stop>
+            <stop offset="100%" stop-color="#05070f" stop-opacity="0.55"></stop>
+          </radialGradient>
+        </defs>
+        <g id="bg"></g>
+        <g id="hotspots"></g>
+        <g id="actors"></g>
+        <g id="fg"></g>
+        <rect id="storm-veil" x="0" y="0" width="1280" height="720" fill="#0a0f24" opacity="0" pointer-events="none"></rect>
+        <rect id="vignette" x="0" y="0" width="1280" height="720" fill="url(#vig)" pointer-events="none"></rect>
+      </svg>
+      <div id="cursor-label" class="hidden"><span id="cursor-icon"></span><span id="cursor-text"></span></div>
+      <div id="room-name" class="hidden"></div>
+    </div>
+
+    <div id="dialogue" class="hidden">
+      <div id="dlg-speaker"></div>
+      <div id="dlg-text"></div>
+      <div id="dlg-hint">click to continue</div>
+      <div id="dlg-choices"></div>
+    </div>
+
+    <div id="hud">
+      <div id="inventory" aria-label="inventory"></div>
+      <div id="toolbar">
+        <button id="btn-hotspots" title="Highlight hotspots (Space)">Show hotspots</button>
+        <button id="btn-mute" title="Mute sound (M)">Sound on</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="title-card" class="overlay">
+    <div class="card">
+      <div class="card-kicker">A point-and-click adventure</div>
+      <h1>The Lighthouse Keeper's<br>Last Night</h1>
+      <p class="card-story">Gull Rock light is being automated at dawn, and tonight is Elias's
+      last watch. The great lamp is dark, its gear is jammed, and the mail
+      ship <i>Meridian</i> is crossing the reef in the storm. One keeper, one
+      apprentice, one lamp — and a night to get it lit.</p>
+      <p class="card-how"><b>Left-click</b> to walk and to use things &nbsp;·&nbsp;
+      <b>Right-click</b> to look &nbsp;·&nbsp; <b>Space</b> highlights hotspots</p>
+      <button id="btn-begin" class="big-btn">Begin the night</button>
+    </div>
+  </div>
+
+  <div id="logbook" class="overlay hidden">
+    <div class="card logbook-card">
+      <h2>Keeper's Logbook</h2>
+      <div id="logbook-entries"></div>
+      <button id="btn-close-log" class="big-btn">Close the logbook</button>
+    </div>
+  </div>
+
+  <div id="ending" class="overlay hidden">
+    <div class="card">
+      <div class="card-kicker">The lamp is lit</div>
+      <h1>The Meridian passes safe</h1>
+      <p id="ending-text" class="card-story"></p>
+      <p id="ending-stats" class="card-how"></p>
+      <button id="btn-again" class="big-btn">Play again</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
