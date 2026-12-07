@@ -157,7 +157,7 @@ function paintDock(state) {
     ? `<g opacity="0.9"><circle cx="1150" cy="128" r="70" fill="#f2a541" opacity="0.35" class="lamp-glow"/>
        <g><animateTransform attributeName="transform" type="rotate" from="-18 1150 128" to="18 1150 128" dur="9s" repeatCount="indefinite" values="-18 1150 128; 18 1150 128; -18 1150 128" keyTimes="0; 0.5; 1"/>
        <polygon points="1150,128 300,60 300,210" fill="#ffd27a" opacity="0.3"/></g></g>`
-    : `<circle cx="1150" cy="128" r="14" fill="#2a355e"/>`;
+    : `<circle cx="1150" cy="128" r="30" fill="#8fa3d9" opacity="0.10"/><circle cx="1150" cy="128" r="14" fill="#2a355e"/>`;
   const lampLight = f.lampLit ? '#ffd27a' : '#3a3f55';
   return {
     bg: `<defs>
@@ -171,11 +171,11 @@ function paintDock(state) {
     </defs>
     <rect x="0" y="0" width="1280" height="410" fill="url(#skyDock)"/>
     ${stars(7, 60)}
-    <circle cx="1060" cy="86" r="34" fill="#e8e2d2" opacity="0.14"/>
-    <circle cx="1060" cy="86" r="26" fill="#e8e2d2" opacity="0.9"/>
+    <circle cx="838" cy="74" r="34" fill="#e8e2d2" opacity="0.14"/>
+    <circle cx="838" cy="74" r="26" fill="#e8e2d2" opacity="0.9"/>
     <rect x="0" y="380" width="1280" height="100" fill="url(#seaDock)"/>
     ${waves(400, '#5a6a9a', 0.5)}${waves(440, '#3a4a7a', 0.6)}${waves(466, '#2a355e', 0.8)}
-    ${ship(shipX, 402, 1, state.storm)}
+    ${ship(shipX, 384, 1, state.storm)}
     <path d="M 0 480 L 1280 470 L 1280 720 L 0 720 Z" fill="#2c3350"/>
     <path d="M 0 480 L 1280 470 L 1280 500 L 0 512 Z" fill="#363e60"/>
     <path d="M 180 700 L 240 480 L 420 470 L 520 700 Z" fill="#46507a" opacity="0.8"/>
@@ -209,11 +209,12 @@ function paintDock(state) {
       <rect x="292" y="508" width="16" height="22" rx="3" fill="none" stroke="#c9a86a" stroke-width="2"/>
     </g>
     <g>
-      <path d="M 1040 560 L 1100 560 L 1120 300 L 1180 300 L 1200 560 Z" fill="#2e3450"/>
-      <path d="M 1120 300 L 1180 300 L 1180 180 L 1120 180 Z" fill="#232c52"/>
+      <path d="M 1040 560 L 1100 560 L 1120 300 L 1180 300 L 1200 560 Z" fill="#39406a"/>
+      <path d="M 1100 560 L 1120 300 L 1131 300 L 1113 560 Z" fill="#4a5484" opacity="0.55"/>
+      <path d="M 1120 300 L 1180 300 L 1180 180 L 1120 180 Z" fill="#2c3560"/>
       <rect x="1110" y="160" width="80" height="24" fill="#1a2142"/>
       <rect x="1128" y="96" width="44" height="66" rx="6" fill="#141a33"/>
-      <rect x="1134" y="102" width="32" height="54" fill="${lampLight}"/>
+      <rect x="1132" y="100" width="36" height="58" fill="${lampLight}"/>
       <polygon points="1120,96 1180,96 1168,74 1132,74" fill="#1a2142"/>
       ${lampGlow}
       <rect x="1096" y="556" width="108" height="10" fill="#1a2142"/>

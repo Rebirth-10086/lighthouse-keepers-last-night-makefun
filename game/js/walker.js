@@ -5,7 +5,7 @@
 
 import { playStep } from './audio.js';
 
-const SPEED = 400; // px per second on the 1280x720 stage
+const SPEED = 470; // px per second on the 1280x720 stage
 const ARRIVE = 6;
 
 export function createWalker() {
