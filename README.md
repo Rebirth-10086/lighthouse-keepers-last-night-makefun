@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/Rebirth-10086/lighthouse-keepers-last-night-makefun/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/Rebirth-10086/lighthouse-keepers-last-night-makefun/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000)
+
 # The Lighthouse Keeper's Last Night
 
 A hand-drawn point-and-click adventure, built from scratch in plain HTML,
